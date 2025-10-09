@@ -1,6 +1,56 @@
 <div class="container">
   <div class="login-form">
-    <div class="title">Login</div>
-    <div class="wrap-input-label"></div>
+    <h2 class="title">Login</h2>
+    <form #loginForm="ngForm" (ngSubmit)="handleSubmit(loginForm)">
+      <div class="wrap-input-label">
+        <label for="email">Nhập email</label>
+        <input
+          id="email"
+          name="email"
+          [(ngModel)]="userInforMation.email"
+          #emailInput="ngModel"
+          placeholder="Type please"
+          required
+        />
+        <div *ngIf="emailInput.invalid && emailInput.touched">Email là bắt buộc</div>
+      </div>
+      <div class="wrap-input-label">
+        <label for="name">Nhập tên</label>
+        <input
+          id="name"
+          name="name"
+          #nameInput="ngModel"
+          [(ngModel)]="userInforMation.name"
+          placeholder="Type please"
+        />
+        <div *ngIf="nameInput.invalid && nameInput.dirty && nameInput.touched">
+          name là bắt buộc
+        </div>
+      </div>
+      <div class="wrap-input-label">
+        <label for="phone">Phone</label>
+        <input
+          id="phone"
+          name="phone222"
+          [(ngModel)]="userInforMation.phone"
+          placeholder="Type please"
+        />
+      </div>
+      <div class="wrap-input-label">
+        <label for="password">Nhập mật khẩu</label>
+        <input
+          id="password"
+          name="password"
+          [(ngModel)]="userInforMation.password"
+          placeholder="Type please"
+          #passwordInput="ngModel"
+          required=""
+        />
+        <div *ngIf="passwordInput.invalid && passwordInput.touched">password là bắt buộc</div>
+      </div>
+      <div class="wrap-button">
+        <button type="submit">Login</button>
+      </div>
+    </form>
   </div>
 </div>

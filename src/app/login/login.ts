@@ -1,12 +1,24 @@
 import { Component } from '@angular/core';
+import { UserInterface } from '../types/user';
+import { FormsModule, NgForm } from '@angular/forms';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'login-component',
-  template: 'login.html',
+  templateUrl: 'login.html',
   styleUrl: 'login.scss',
+  imports: [FormsModule, CommonModule],
+  standalone: true,
 })
 export class Login {
   /* Your component code goes here */
-  userInforMation: any = [];
-  console.log('123',userInforMation)
+  userInforMation: UserInterface = { email: '', name: '', phone: '', password: '' };
+  constructor() {
+    console.log('first', this.userInforMation);
+  }
+  handleSubmit(form: NgForm) {
+    form.control.markAllAsTouched();
+    console.log('valid', form.valid);
+    console.log('form Value==>', form.value);
+  }
 }
