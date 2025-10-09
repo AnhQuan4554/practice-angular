@@ -1,0 +1,14 @@
+<div class="home-page">
+  <app-card
+    title="User22"
+    subtitle="Member"
+    imageSrc="/assets/avatar.png"
+    (action)="onOpen(user)"
+    [clickable]="true"
+  >
+    <p>Thông tin ngắn</p>
+    <div card-footer>
+      <button (click)="onEdit(user); $event.stopPropagation()">Edit</button>
+    </div>
+  </app-card>
+</div>

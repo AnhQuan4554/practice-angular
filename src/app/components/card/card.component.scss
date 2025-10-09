@@ -1,0 +1,45 @@
+.app-card {
+  border-radius: 8px;
+  background: white;
+  padding: 16px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  transition: box-shadow 0.15s ease, transform 0.08s ease;
+  &.clickable {
+    cursor: pointer;
+  }
+  &.outline {
+    border: 1px solid #e5e7eb;
+    box-shadow: none;
+  }
+
+  &__header {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  &__img {
+    width: 48px;
+    height: 48px;
+    border-radius: 6px;
+    object-fit: cover;
+  }
+  &__title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+  }
+  &__subtitle {
+    margin: 0;
+    font-size: 13px;
+    color: #666;
+  }
+
+  &__content {
+    font-size: 14px;
+    color: #333;
+  }
+  &__footer {
+    margin-top: 12px;
+  }
+}
