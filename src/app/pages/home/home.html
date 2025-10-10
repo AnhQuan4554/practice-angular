@@ -1,14 +1,36 @@
 <div class="home-page">
-  <app-card
-    title="User22"
-    subtitle="Member"
-    imageSrc="/assets/avatar.png"
-    (action)="onOpen(user)"
-    [clickable]="true"
-  >
-    <p>Thông tin ngắn</p>
-    <div card-footer>
-      <button (click)="onEdit(user); $event.stopPropagation()">Edit</button>
+  <div class="home-page__header">
+    <div class="home-page__header-item">
+      <h1>Welcome to the Home Page</h1>
     </div>
-  </app-card>
+    <div class="home-page__header-item">
+      <h1>List User</h1>
+    </div>
+
+    <div class="home-page__header-item">
+      <button class="btn-add-user" (click)="openAddUserModal()">Add User</button>
+    </div>
+  </div>
+
+  <add-user-modal
+    *ngIf="showAddUserModal"
+    (close)="closeAddUserModal()"
+    (addUser)="handleAddUser($event)"
+  >
+  </add-user-modal>
+  <div class="home-page__user-list">
+    <app-card
+      *ngFor="let item of users"
+      [title]="item.name"
+      [subtitle]="item.email"
+      [imageSrc]="item.imgUrl"
+      (action)="openDetailModal(item)"
+      [clickable]="true"
+    >
+      <p>Thông tin ngắn</p>
+      <div card-footer>
+        <button (click)="handleEdit(userEdit); $event.stopPropagation()">Edit</button>
+      </div>
+    </app-card>
+  </div>
 </div>

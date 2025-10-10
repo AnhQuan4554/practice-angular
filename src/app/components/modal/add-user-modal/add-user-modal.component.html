@@ -1,0 +1,75 @@
+<div class="add-user-modal">
+  <button class="close-btn" (click)="handleClose()">&times;</button>
+  <div class="modal-title">Add New User</div>
+  <div class="modal-content">
+    <form #userForm="ngForm" (ngSubmit)="handleSubmit(userForm)">
+      <div class="form-item">
+        <div class="wrap-input-label">
+          <label for="name">Name</label>
+          <input
+            type="text"
+            id="name"
+            [(ngModel)]="user.name"
+            name="name"
+            #name="ngModel"
+            required
+          />
+        </div>
+        <div *ngIf="name.invalid && (name.dirty || name.touched)" class="error">
+          Name is required
+        </div>
+      </div>
+      <div class="form-item">
+        <div class="wrap-input-label">
+          <label for="email">Email</label>
+          <input id="email" [(ngModel)]="user.email" name="email" #email="ngModel" required email />
+        </div>
+        <div *ngIf="email.invalid && email.dirty && email.touched" class="error">
+          <ng-container *ngIf="email.errors?.['required']">Email is required</ng-container>
+          <ng-container *ngIf="email.errors?.['email']">Invalid email format</ng-container>
+        </div>
+      </div>
+      <div class="form-item">
+        <div class="wrap-input-label">
+          <label for="phone">Phone</label>
+          <input
+            type="tel"
+            id="phone"
+            [(ngModel)]="user.phone"
+            name="phone"
+            #phone="ngModel"
+            required
+          />
+        </div>
+        <div *ngIf="phone.invalid && (phone.dirty || phone.touched)" class="error">
+          Phone is required
+        </div>
+      </div>
+      <div class="form-item">
+        <div class="wrap-input-label">
+          <label for="password">Password</label>
+          <input
+            type="password"
+            id="password"
+            [(ngModel)]="user.password"
+            name="password"
+            #password="ngModel"
+            required
+          />
+        </div>
+        <div *ngIf="password.invalid && (password.dirty || password.touched)" class="error">
+          Password is required
+        </div>
+      </div>
+      <div class="form-item">
+        <div class="wrap-input-label">
+          <label for="imageUrl">Image Url</label>
+          <input type="text" id="imageUrl" [(ngModel)]="user.imgUrl" name="imageUrl" />
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="submit">Add User</button>
+      </div>
+    </form>
+  </div>
+</div>

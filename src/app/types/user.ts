@@ -3,4 +3,5 @@ export interface UserInterface {
   email: string;
   phone: string;
   password: string;
+  imgUrl?: string;
 }

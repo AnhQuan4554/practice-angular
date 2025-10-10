@@ -1,0 +1,128 @@
+/* add-user-modal.component.scss */
+
+$primary-color: #4f8cff;
+$secondary-color: #fffbe7;
+$accent-color: #ffb347;
+$modal-bg: #ffffff;
+$input-bg: #f5faff;
+$input-border: #d0e2ff;
+$input-focus: #4f8cff;
+$button-bg: #4f8cff;
+$button-hover: #357ae8;
+$button-text: #ffffff;
+$modal-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.2);
+
+.add-user-modal {
+  background: $modal-bg;
+  border-radius: 18px;
+  box-shadow: $modal-shadow;
+  padding: 2.5rem 2rem;
+  max-width: 400px;
+  margin: 2rem auto;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  border: 2px solid $primary-color;
+
+  .modal-title {
+    font-size: 2rem;
+    font-weight: bold;
+    color: $primary-color;
+    margin-bottom: 1rem;
+    text-align: center;
+    letter-spacing: 1px;
+  }
+
+  .modal-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+
+  label {
+    font-size: 1rem;
+    color: $primary-color;
+    margin-bottom: 0.3rem;
+    font-weight: 500;
+  }
+
+  input {
+    background: $input-bg;
+    border: 2px solid $input-border;
+    border-radius: 8px;
+    padding: 0.8rem 1rem;
+    font-size: 1rem;
+    color: #222;
+    transition: border-color 0.3s, box-shadow 0.3s, background 0.3s;
+
+    &:focus {
+      border-color: $input-focus;
+      background: lighten($input-bg, 5%);
+      box-shadow: 0 0 0 3px rgba($primary-color, 0.15);
+      outline: none;
+    }
+  }
+
+  .modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+
+  button {
+    background: $button-bg;
+    color: $button-text;
+    border: none;
+    border-radius: 8px;
+    padding: 0.8rem 2rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 2px 8px 0 rgba($primary-color, 0.08);
+    transition: background 0.25s, transform 0.2s, box-shadow 0.2s;
+
+    &:hover,
+    &:focus {
+      background: $button-hover;
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 4px 16px 0 rgba($primary-color, 0.15);
+      outline: none;
+    }
+  }
+
+  .close-btn {
+    position: absolute;
+    top: 1.2rem;
+    right: 1.2rem;
+    background: transparent;
+    border: none;
+    font-size: 1.5rem;
+    color: $accent-color;
+    cursor: pointer;
+    transition: color 0.2s;
+
+    &:hover {
+      opacity: 0.7;
+    }
+  }
+  .error {
+    color: red;
+    font-size: 14px;
+    // margin-top: -15px;
+    margin-bottom: 10px;
+  }
+  .form-item {
+    margin-bottom: 10px;
+
+    label {
+      min-width: 70px;
+    }
+    .wrap-input-label {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+    }
+  }
+}
