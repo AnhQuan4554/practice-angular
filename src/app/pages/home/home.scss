@@ -30,5 +30,28 @@
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
     gap: 16px;
+    .card-footer {
+      display: flex;
+      justify-content: center;
+      .btn-edit {
+        background: rgb(117, 184, 87);
+        padding: 12px;
+        width: 50%;
+        font-size: 18px;
+        text-align: center;
+        outline: none;
+        border: 1px solid rgb(117, 184, 87);
+        border-radius: 10px;
+        cursor: pointer;
+        font-weight: 600;
+        &:hover {
+          background: rgb(87, 153, 71);
+          border: 1px solid rgb(87, 153, 71);
+        }
+        &:active {
+          transform: scale(0.98);
+        }
+      }
+    }
   }
 }

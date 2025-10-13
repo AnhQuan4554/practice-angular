@@ -11,11 +11,7 @@ import { FormsModule } from '@angular/forms';
 })
 export class ButtonComponent {
   // Component logic goes here
-  type: 'primary' | 'secondary' | 'danger' = 'primary';
-
-  @Input() set buttonType(value: 'primary' | 'secondary' | 'danger') {
-    this.type = value;
-  }
+  @Input() className!: string;
 
   @Output() handleClick = new EventEmitter<void>();
 

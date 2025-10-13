@@ -12,7 +12,7 @@ import { CommonModule } from '@angular/common';
 })
 export class Login {
   /* Your component code goes here */
-  userInforMation: UserInterface = { email: '', name: '', phone: '', password: '' };
+  userInforMation: UserInterface = { email: '', name: '', phone: '', password: '', id: '' };
   constructor() {
     console.log('first', this.userInforMation);
   }

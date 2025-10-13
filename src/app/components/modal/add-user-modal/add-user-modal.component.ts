@@ -11,7 +11,7 @@ import { UserInterface } from '../../../types/user';
   standalone: true,
 })
 export class AddUserModalComponent {
-  user: UserInterface = { name: '', email: '', phone: '', password: '' };
+  user: UserInterface = { name: '', email: '', phone: '', password: '', id: '', imgUrl: '' };
 
   @Output() close = new EventEmitter<void>();
   @Output() addUser = new EventEmitter<UserInterface>();

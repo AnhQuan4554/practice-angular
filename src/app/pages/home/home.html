@@ -18,6 +18,12 @@
     (addUser)="handleAddUser($event)"
   >
   </add-user-modal>
+  <edit-user-modal
+    *ngIf="showEditUserModal"
+    [user]="userEdit"
+    (close)="closeEditUserModal()"
+    (editUser)="handleEditUser($event)"
+  />
   <div class="home-page__user-list">
     <app-card
       *ngFor="let item of users"
@@ -28,8 +34,11 @@
       [clickable]="true"
     >
       <p>Thông tin ngắn</p>
-      <div card-footer>
-        <button (click)="handleEdit(userEdit); $event.stopPropagation()">Edit</button>
+      <h1>-------</h1>
+      <div card-footer class="card-footer">
+        <button class="btn-edit" (click)="openEditUserModal(item); $event.stopPropagation()">
+          Edit
+        </button>
       </div>
     </app-card>
   </div>
